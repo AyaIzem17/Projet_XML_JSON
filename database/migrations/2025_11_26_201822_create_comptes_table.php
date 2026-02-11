@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('comptes', function (Blueprint $table) {
+            $table->id();
+            $table->string('rib')->unique(); // RIB unique
+            $table->decimal('solde', 15, 2)->default(0); // Solde avec 2 décimales
+            $table->foreignId('client_id')->constrained()->onDelete('cascade'); // Relation client
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('comptes');
+    }
+};
